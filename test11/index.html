@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Завдання для самоконтролю: Диференціал функції. Застосування диференціала до наближених значень</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  :root {
+    --navy:#4a0f1f; --navy2:#8c1c3b; --blue:#b8234f; --yellow:#ffd08a;
+    --ink:#2b141b; --muted:#7a5a63; --line:#f1dfe4; --bg:#fbf4f6; --card:#ffffff;
+    --ok:#128a4b; --ok-bg:#e7f6ee; --bad:#c62828; --bad-bg:#fdecec;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:20px; line-height:1.55; }
+
+  .hero { background:linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color:#fff; border-bottom:6px solid var(--yellow); }
+  .hero-inner { max-width:1120px; margin:0 auto; padding:36px 32px 30px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:14px; color:var(--yellow); font-weight:700; margin:0 0 8px; }
+  h1 { font-size:40px; line-height:1.15; margin:0 0 10px; font-weight:800; }
+  .sub { color:rgba(255,255,255,.85); margin:0; max-width:760px; }
+  .meta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-top:24px; }
+  .score { background:var(--yellow); color:var(--navy); font-weight:800; font-size:20px; padding:8px 18px; border-radius:999px; }
+  .progress { flex:1 1 280px; max-width:460px; height:12px; background:rgba(255,255,255,.18); border-radius:999px; overflow:hidden; }
+  .progress i { display:block; height:100%; width:0; background:var(--yellow); border-radius:999px; transition:width .35s ease; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .links a { display:inline-block; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.12); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:1px solid rgba(255,255,255,.25); }
+  .links a:hover { background:rgba(255,255,255,.22); }
+  .links a.back { background:var(--yellow); color:var(--navy); border-color:var(--yellow); display:none; }
+
+  main { max-width:1120px; margin:0 auto; padding:28px 32px 70px; }
+  .task { background:var(--card); border-radius:20px; padding:28px 32px; margin:0 0 22px; box-shadow:0 1px 2px rgba(74,15,31,.06), 0 8px 24px rgba(74,15,31,.06); border-left:8px solid var(--blue); }
+  .head { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+  .num { width:56px; height:56px; border-radius:16px; background:linear-gradient(135deg, var(--blue), var(--navy2)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:26px; flex:0 0 auto; box-shadow:0 4px 10px rgba(184,35,79,.3); }
+  .topic { font-size:15px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:700; }
+  .task p { margin:10px 0; }
+  .task p.math { background:#fcf6f7; border:1px solid var(--line); border-radius:14px; padding:14px 18px; overflow-x:auto; }
+
+  .answer-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; }
+  input[type=text] { font-size:22px; padding:12px 16px; border:2px solid var(--line); border-radius:12px; width:280px; font-family:inherit; background:#fffcfd; color:var(--ink); }
+  input[type=text]:focus { outline:none; border-color:var(--blue); background:#fff; box-shadow:0 0 0 4px rgba(184,35,79,.15); }
+  button { font-family:inherit; font-size:18px; padding:12px 22px; border-radius:12px; border:0; cursor:pointer; background:var(--blue); color:#fff; font-weight:700; transition:transform .08s ease, filter .15s ease; }
+  button:hover { filter:brightness(1.08); }
+  button:active { transform:scale(.98); }
+  button.ghost { background:#fff; color:var(--navy); border:2px solid var(--line); }
+  button.ghost:hover { border-color:var(--blue); color:var(--blue); }
+
+  .fb { margin-top:14px; font-weight:700; font-size:19px; min-height:0; }
+  .fb:empty { display:none; }
+  .fb.ok, .fb.bad { display:inline-block; padding:8px 14px; border-radius:10px; }
+  .fb.ok { color:var(--ok); background:var(--ok-bg); }
+  .fb.bad { color:var(--bad); background:var(--bad-bg); }
+
+  .sol { display:none; margin-top:22px; padding:24px 26px; background:#fbfdfb; border:1px solid #cfe8da; border-left:6px solid var(--ok); border-radius:14px; }
+  .sol.show { display:block; }
+  .sol h3 { margin:0 0 10px; font-size:14px; text-transform:uppercase; letter-spacing:.12em; color:var(--ok); }
+  .sol ol { padding-left:26px; margin:10px 0; }
+  .sol li { margin:8px 0; }
+  .sol .final { font-weight:800; margin-top:14px; padding:10px 14px; background:var(--ok-bg); border-radius:10px; display:inline-block; }
+
+  .qr { display:flex; gap:20px; align-items:center; margin-top:20px; padding:16px; background:#fff; border:1px dashed #ddb6c1; border-radius:14px; }
+  .qr canvas, .qr img { border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .qr small { color:var(--muted); font-size:17px; display:block; }
+
+  .solo .hero-inner .meta, .solo .hero-inner .sub, .solo .links:not(.solo-links) { display:none; }
+  .solo .links.solo-links { display:flex; }
+  .solo .task:not(.active) { display:none; }
+  .solo .task.active { border-left-color:var(--ok); margin-top:8px; }
+  .solo .task.active .answer-row, .solo .task.active .fb { display:none; }
+  .solo .task.active .sol { display:block; border-left-color:var(--blue); background:#fef7f9; border-color:#eed3da; }
+  .solo .task.active .sol h3 { color:var(--blue); }
+  .solo .links a.back { display:inline-block; }
+
+  @media (max-width:640px) {
+    .hero-inner, main { padding-left:18px; padding-right:18px; }
+    h1 { font-size:30px; }
+    .task { padding:22px 20px; }
+    .qr { flex-direction:column; align-items:flex-start; }
+    input[type=text] { width:100%; }
+  }
+  .answer-row label{display:flex;align-items:center;gap:8px;font-weight:700}
+  .answer-row input[type=text]{width:190px}
+  button.sym{padding:6px 14px}
+  .opts label{display:flex;gap:10px;align-items:center;padding:10px 14px;margin:8px 0;border:2px solid #f1dfe4;border-radius:10px;cursor:pointer;overflow-x:auto}
+.solo .testqr{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner"><div class="testqr" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:#fff;color:#1a1a1a;border-radius:14px;padding:12px 18px;margin:0 0 24px"><img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&amp;margin=6&amp;data=https%3A%2F%2Fkontrol-znaniy.github.io%2Fmatematyka-testy%2Ftest11%2F" width="130" height="130" alt="QR-код тесту" style="display:block;border-radius:8px"><div style="font-size:18px;line-height:1.5"><b>Відкрити тест:</b><br><a href="https://kontrol-znaniy.github.io/matematyka-testy/test11/" style="color:#1d4ed8;word-break:break-all">https://kontrol-znaniy.github.io/matematyka-testy/test11/</a></div></div>
+    <p class="eyebrow">Вища математика</p>
+    <h1 style="font-size:clamp(24px,3.4vw,34px)">Завдання для самоконтролю з теми:<br>«Диференціал функції. Застосування диференціала до наближених значень»</h1>
+    <p class="sub">6 завдань. Оберіть або введіть відповідь і натисніть «Перевірити».</p>
+    <div class="meta"><div class="score" id="score">Правильних: 0 з 6</div><div class="progress" aria-hidden="true"><i id="prog"></i></div></div>
+    <div class="links solo-links"><a href="#r1">Розв’язок 1</a><a href="#r2">2</a><a href="#r3">3</a><a href="#r4">4</a><a href="#r5">5</a><a href="#r6">6</a><a class="back" href="#">← Усі завдання</a></div>
+  </div>
+</header>
+<main>
+<section class="task" id="t1">
+  <div class="head"><div class="num">1</div><div class="topic">Диференціал</div></div>
+  <p>Знайдіть диференціал першого порядку функції:</p>
+  <p class="math">$$y=(3-2x^2)^6$$</p>
+  <div class="opts"><label><input type="radio" name="q1" value="0"> <span>\(dy=6(3-2x^2)^5dx\)</span></label><label><input type="radio" name="q1" value="1"> <span>\(dy=-12x(3-2x^2)^5dx\)</span></label><label><input type="radio" name="q1" value="2"> <span>\(dy=-24x(3-2x^2)^5dx\)</span></label><label><input type="radio" name="q1" value="3"> <span>\(dy=-24x(3-2x^2)^6dx\)</span></label></div><div class="answer-row"><button onclick="check(1)">Перевірити</button><button class="ghost" onclick="toggleSol(1)">Розв’язання</button></div>
+  <div class="fb" id="fb1"></div>
+  <div class="sol" id="sol1"><h3>Розв’язання</h3><ol><li>$$dy=f'(x)\,dx$$</li><li>$$y'=6(3-2x^2)^5\cdot(3-2x^2)'=6(3-2x^2)^5\cdot(-4x)=-24x(3-2x^2)^5$$</li></ol><p class="final">Відповідь: \(dy=-24x(3-2x^2)^5dx\).</p>
+    <div class="qr"><canvas id="qr1"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 1.</small></div></div></div>
+</section>
+<section class="task" id="t2">
+  <div class="head"><div class="num">2</div><div class="topic">Диференціал</div></div>
+  <p>Знайдіть диференціал першого порядку функції:</p>
+  <p class="math">$$y=e^{3x}\cdot\sqrt{4x+1}$$</p>
+  <div class="opts"><label><input type="radio" name="q2" value="0"> <span>\(dy=\frac{6e^{3x}}{\sqrt{4x+1}}dx\)</span></label><label><input type="radio" name="q2" value="1"> <span>\(dy=\frac{e^{3x}(12x+5)}{\sqrt{4x+1}}dx\)</span></label><label><input type="radio" name="q2" value="2"> <span>\(dy=\frac{e^{3x}(12x+4)}{\sqrt{4x+1}}dx\)</span></label><label><input type="radio" name="q2" value="3"> <span>\(dy=\frac{e^{3x}(12x+5)}{2\sqrt{4x+1}}dx\)</span></label></div><div class="answer-row"><button onclick="check(2)">Перевірити</button><button class="ghost" onclick="toggleSol(2)">Розв’язання</button></div>
+  <div class="fb" id="fb2"></div>
+  <div class="sol" id="sol2"><h3>Розв’язання</h3><ol><li>$$dy=f'(x)\,dx$$</li><li>$$(uv)'=u'v+uv'$$</li><li>$$y'=3e^{3x}\sqrt{4x+1}+e^{3x}\cdot\frac{2}{\sqrt{4x+1}}$$</li><li>$$y'=\frac{e^{3x}\left(3(4x+1)+2\right)}{\sqrt{4x+1}}=\frac{e^{3x}(12x+5)}{\sqrt{4x+1}}$$</li></ol><p class="final">Відповідь: \(dy=\frac{e^{3x}(12x+5)}{\sqrt{4x+1}}dx\).</p>
+    <div class="qr"><canvas id="qr2"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 2.</small></div></div></div>
+</section>
+<section class="task" id="t3">
+  <div class="head"><div class="num">3</div><div class="topic">Наближене значення функції</div></div>
+  <p>Знайдіть наближене значення функції в точці (3 знаки після коми):</p>
+  <p class="math">$$f(x)=3x^3-4x+5,\quad x=2{,}002$$</p>
+  <div class="answer-row"><input type="text" id="a3" onkeydown="if(event.key==='Enter')check(3)"><button onclick="check(3)">Перевірити</button><button class="ghost" onclick="toggleSol(3)">Розв’язання</button></div>
+  <div class="fb" id="fb3"></div>
+  <div class="sol" id="sol3"><h3>Розв’язання</h3><ol><li>$$f(x)\approx f(x_0)+f^{\prime}(x_0)\,\Delta x,\quad\Delta x=x-x_0$$</li><li>$$x_0=2,\quad\Delta x=0{,}002$$</li><li>$$f(2)=3\cdot8-4\cdot2+5=21$$</li><li>$$f'(x)=9x^2-4,\quad f'(2)=32$$</li><li>$$f(2{,}002)\approx21+32\cdot0{,}002=21{,}064$$</li></ol><p class="final">Відповідь: 21,064.</p>
+    <div class="qr"><canvas id="qr3"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 3.</small></div></div></div>
+</section>
+<section class="task" id="t4">
+  <div class="head"><div class="num">4</div><div class="topic">Наближене значення функції</div></div>
+  <p>Знайдіть наближене значення функції в точці (3 знаки після коми):</p>
+  <p class="math">$$f(x)=x^4-2x,\quad x=-2{,}001$$</p>
+  <div class="answer-row"><input type="text" id="a4" onkeydown="if(event.key==='Enter')check(4)"><button onclick="check(4)">Перевірити</button><button class="ghost" onclick="toggleSol(4)">Розв’язання</button></div>
+  <div class="fb" id="fb4"></div>
+  <div class="sol" id="sol4"><h3>Розв’язання</h3><ol><li>$$f(x)\approx f(x_0)+f^{\prime}(x_0)\,\Delta x,\quad\Delta x=x-x_0$$</li><li>$$x_0=-2,\quad\Delta x=-0{,}001$$</li><li>$$f(-2)=16+4=20$$</li><li>$$f'(x)=4x^3-2,\quad f'(-2)=-34$$</li><li>$$f(-2{,}001)\approx20+(-34)\cdot(-0{,}001)=20{,}034$$</li></ol><p class="final">Відповідь: 20,034.</p>
+    <div class="qr"><canvas id="qr4"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 4.</small></div></div></div>
+</section>
+<section class="task" id="t5">
+  <div class="head"><div class="num">5</div><div class="topic">Наближені обчислення</div></div>
+  <p>Обчисліть наближено за допомогою диференціала (3 знаки після коми):</p>
+  <p class="math">$$(3{,}004)^5$$</p>
+  <div class="answer-row"><input type="text" id="a5" onkeydown="if(event.key==='Enter')check(5)"><button onclick="check(5)">Перевірити</button><button class="ghost" onclick="toggleSol(5)">Розв’язання</button></div>
+  <div class="fb" id="fb5"></div>
+  <div class="sol" id="sol5"><h3>Розв’язання</h3><ol><li>$$f(x)\approx f(x_0)+f^{\prime}(x_0)\,\Delta x,\quad\Delta x=x-x_0$$</li><li>$$f(x)=x^5,\quad x_0=3,\quad\Delta x=0{,}004$$</li><li>$$f(3)=243,\quad f'(x)=5x^4,\quad f'(3)=405$$</li><li>$$(3{,}004)^5\approx243+405\cdot0{,}004=244{,}62$$</li></ol><p class="final">Відповідь: 244,62.</p>
+    <div class="qr"><canvas id="qr5"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 5.</small></div></div></div>
+</section>
+<section class="task" id="t6">
+  <div class="head"><div class="num">6</div><div class="topic">Наближені обчислення</div></div>
+  <p>Обчисліть наближено за допомогою диференціала (3 знаки після коми):</p>
+  <p class="math">$$\sqrt[4]{82}$$</p>
+  <div class="answer-row"><input type="text" id="a6" onkeydown="if(event.key==='Enter')check(6)"><button onclick="check(6)">Перевірити</button><button class="ghost" onclick="toggleSol(6)">Розв’язання</button></div>
+  <div class="fb" id="fb6"></div>
+  <div class="sol" id="sol6"><h3>Розв’язання</h3><ol><li>$$f(x)\approx f(x_0)+f^{\prime}(x_0)\,\Delta x,\quad\Delta x=x-x_0$$</li><li>$$f(x)=\sqrt[4]{x},\quad x_0=81,\quad\Delta x=1$$</li><li>$$f(81)=3,\quad f'(x)=\frac{1}{4\sqrt[4]{x^3}},\quad f'(81)=\frac{1}{108}$$</li><li>$$\sqrt[4]{82}\approx3+\frac{1}{108}\approx3{,}009$$</li></ol><p class="final">Відповідь: 3,009.</p>
+    <div class="qr"><canvas id="qr6"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 6.</small></div></div></div>
+</section>
+</main>
+<script>
+const answers={1:[2,0],2:[1,0],3:[21.064,0.0005],4:[20.034,0.0005],5:[244.62,0.002],6:[3.009259259259259,0.0006]};
+const TOTAL=6, results={};
+function check(n){
+  const fb=document.getElementById('fb'+n), [x,tol]=answers[n];
+  const pick=document.querySelector('input[name=q'+n+']:checked'), field=document.getElementById('a'+n);
+  const t=field?field.value.trim().replace(/\s+/g,'').replace(',','.').replace('−','-'):'';
+  const ok=field ? t!=='' && Math.abs(Number(t)-x)<=tol : !!pick && Number(pick.value)===x;
+  results[n]=ok;
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.textContent=ok?'Правильно!':'Поки що неправильно. Спробуйте ще раз або натисніть «Розв’язання».';
+  const c=Object.values(results).filter(Boolean).length;
+  document.getElementById('score').textContent='Правильних: '+c+' з '+TOTAL;
+  document.getElementById('prog').style.width=(c/TOTAL*100)+'%';
+}
+function toggleSol(n){ document.getElementById('sol'+n).classList.toggle('show'); }
+function makeQR(){
+  for(let n=1;n<=TOTAL;n++){
+    const c=document.getElementById('qr'+n);
+    if(location.protocol.indexOf('http')!==0){ c.parentNode.querySelector('small').textContent='QR-код з’явиться, коли тест буде відкрито з Netlify.'; c.remove(); continue; }
+    const url=location.origin+location.pathname+'#r'+n;
+    const img=()=>{ const i=document.createElement('img'); i.width=i.height=170; i.alt='QR-код'; i.src='https://api.qrserver.com/v1/create-qr-code/?size=170x170&margin=8&data='+encodeURIComponent(url); c.replaceWith(i); };
+    if(window.QRCode) QRCode.toCanvas(c,url,{width:170,margin:1},err=>{ if(err) img(); }); else img();
+  }
+}
+function applyHash(){
+  const m=location.hash.match(/^#r([1-6])$/);
+  document.querySelectorAll('.task').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.sol').forEach(s=>s.classList.remove('show'));
+  document.body.classList.toggle('solo',!!m);
+  if(m){ document.getElementById('t'+m[1]).classList.add('active'); document.getElementById('sol'+m[1]).classList.add('show'); window.scrollTo(0,0); }
+}
+window.addEventListener('hashchange',applyHash);
+window.addEventListener('load',()=>{ applyHash(); makeQR(); });
+</script>
+</body>
+</html>

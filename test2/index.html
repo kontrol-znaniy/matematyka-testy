@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Завдання для самоконтролю: Розв’язання неоднорідних систем лінійних алгебраїчних рівнянь методами Крамера і Гауса</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  :root {
+    --navy:#1d1243; --navy2:#3b2a7a; --accent:#7c3aed; --mint:#34d399;
+    --ink:#1e1a33; --muted:#625b7d; --line:#e6e1f3; --bg:#f5f3fb; --card:#ffffff;
+    --ok:#0f8a5f; --ok-bg:#e6f7f0; --bad:#c62828; --bad-bg:#fdecec;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:20px; line-height:1.55; }
+
+  .hero { background:linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color:#fff; border-bottom:6px solid var(--mint); }
+  .hero-inner { max-width:1120px; margin:0 auto; padding:36px 32px 30px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:14px; color:var(--mint); font-weight:700; margin:0 0 8px; }
+  h1 { font-size:40px; line-height:1.15; margin:0 0 10px; font-weight:800; }
+  .sub { color:rgba(255,255,255,.85); margin:0; max-width:760px; }
+  .meta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-top:24px; }
+  .score { background:var(--mint); color:var(--navy); font-weight:800; font-size:20px; padding:8px 18px; border-radius:999px; }
+  .progress { flex:1 1 280px; max-width:460px; height:12px; background:rgba(255,255,255,.18); border-radius:999px; overflow:hidden; }
+  .progress i { display:block; height:100%; width:0; background:var(--mint); border-radius:999px; transition:width .35s ease; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .links a { display:inline-block; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.12); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:1px solid rgba(255,255,255,.25); }
+  .links a:hover { background:rgba(255,255,255,.22); }
+  .links a.back { background:var(--mint); color:var(--navy); border-color:var(--mint); display:none; }
+
+  main { max-width:1120px; margin:0 auto; padding:28px 32px 70px; }
+  .task { background:var(--card); border-radius:20px; padding:28px 32px; margin:0 0 22px; box-shadow:0 1px 2px rgba(29,18,67,.06), 0 8px 24px rgba(29,18,67,.07); border-left:8px solid var(--accent); }
+  .head { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+  .num { width:56px; height:56px; border-radius:16px; background:linear-gradient(135deg, var(--accent), var(--navy2)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:26px; flex:0 0 auto; box-shadow:0 4px 10px rgba(124,58,237,.3); }
+  .topic { font-size:15px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:700; }
+  .task p { margin:10px 0; }
+  .task p.math { background:#faf8ff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; overflow-x:auto; }
+
+  .answer-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; }
+  input[type=text] { font-size:22px; padding:12px 16px; border:2px solid var(--line); border-radius:12px; width:280px; font-family:inherit; background:#fcfbff; color:var(--ink); }
+  input[type=text]:focus { outline:none; border-color:var(--accent); background:#fff; box-shadow:0 0 0 4px rgba(124,58,237,.15); }
+  button { font-family:inherit; font-size:18px; padding:12px 22px; border-radius:12px; border:0; cursor:pointer; background:var(--accent); color:#fff; font-weight:700; transition:transform .08s ease, filter .15s ease; }
+  button:hover { filter:brightness(1.08); }
+  button:active { transform:scale(.98); }
+  button.ghost { background:#fff; color:var(--navy); border:2px solid var(--line); }
+  button.ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+  .fb { margin-top:14px; font-weight:700; font-size:19px; min-height:0; }
+  .fb:empty { display:none; }
+  .fb.ok, .fb.bad { display:inline-block; padding:8px 14px; border-radius:10px; }
+  .fb.ok { color:var(--ok); background:var(--ok-bg); }
+  .fb.bad { color:var(--bad); background:var(--bad-bg); }
+
+  .sol { display:none; margin-top:22px; padding:24px 26px; background:#fbfffd; border:1px solid #c6eedd; border-left:6px solid var(--mint); border-radius:14px; }
+  .sol.show { display:block; }
+  .sol h3 { margin:0 0 10px; font-size:14px; text-transform:uppercase; letter-spacing:.12em; color:var(--ok); }
+  .sol ol { padding-left:26px; margin:10px 0; }
+  .sol li { margin:8px 0; }
+  .sol .final { font-weight:800; margin-top:14px; padding:10px 14px; background:var(--ok-bg); border-radius:10px; display:inline-block; }
+
+  .qr { display:flex; gap:20px; align-items:center; margin-top:20px; padding:16px; background:#fff; border:1px dashed #c3b8e0; border-radius:14px; }
+  .qr canvas, .qr img { border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .qr small { color:var(--muted); font-size:17px; display:block; }
+
+  .solo .hero-inner .meta, .solo .hero-inner .sub, .solo .links:not(.solo-links) { display:none; }
+  .solo .links.solo-links { display:flex; }
+  .solo .task:not(.active) { display:none; }
+  .solo .task.active { border-left-color:var(--mint); margin-top:8px; }
+  .solo .task.active .answer-row, .solo .task.active .fb { display:none; }
+  .solo .task.active .sol { display:block; border-left-color:var(--accent); background:#faf8ff; border-color:#ddd3f5; }
+  .solo .task.active .sol h3 { color:var(--accent); }
+  .solo .links a.back { display:inline-block; }
+
+  @media (max-width:640px) {
+    .hero-inner, main { padding-left:18px; padding-right:18px; }
+    h1 { font-size:30px; }
+    .task { padding:22px 20px; }
+    .qr { flex-direction:column; align-items:flex-start; }
+    input[type=text] { width:100%; }
+  }
+.solo .testqr{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner"><div class="testqr" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:#fff;color:#1a1a1a;border-radius:14px;padding:12px 18px;margin:0 0 24px"><img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&amp;margin=6&amp;data=https%3A%2F%2Fkontrol-znaniy.github.io%2Fmatematyka-testy%2Ftest2%2F" width="130" height="130" alt="QR-код тесту" style="display:block;border-radius:8px"><div style="font-size:18px;line-height:1.5"><b>Відкрити тест:</b><br><a href="https://kontrol-znaniy.github.io/matematyka-testy/test2/" style="color:#1d4ed8;word-break:break-all">https://kontrol-znaniy.github.io/matematyka-testy/test2/</a></div></div>
+    <p class="eyebrow">Вища математика</p>
+    <h1 style="font-size:clamp(24px,3.4vw,34px)">Завдання для самоконтролю з теми:<br>«Розв’язання неоднорідних систем лінійних алгебраїчних рівнянь методами Крамера і Гауса»</h1>
+    <p class="sub">6 завдань: метод Крамера та метод Гауса. Введіть <b>x, y, z</b> (у завданнях 5–6 — <b>x, y</b>) через пробіл або кому, натисніть «Перевірити». Кнопка «Розв’язання» відкриває покроковий розв’язок.</p>
+    <div class="meta">
+      <div class="score" id="score">Правильних: 0 з 6</div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+    <div class="links solo-links" id="links"><a href="#r1">Розв’язок 1</a><a href="#r2">2</a><a href="#r3">3</a><a href="#r4">4</a><a href="#r5">5</a><a href="#r6">6</a><a class="back" href="#">← Усі завдання</a></div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="task" id="t1">
+  <div class="head"><div class="num">1</div><div class="topic">Розв’язування систем методом Крамера</div></div>
+  <p>Розв’яжіть систему методом Крамера:</p>
+  <p class="math">$$\begin{cases} 2x - y + 3z = 13 \\ x + 3y - 2z = -11 \\ -x + 2y + 4z = 7 \end{cases}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a1" placeholder="x, y, z" onkeydown="if(event.key==='Enter')check(1)">
+    <button onclick="check(1)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(1)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb1"></div>
+  <div class="sol" id="sol1">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> система трьох рівнянь із трьома невідомими. <b>Знайти:</b> \(x,\,y,\,z\) за правилом Крамера.</p>
+    <ol>
+      <li>Головний визначник:
+        $$\Delta=\begin{vmatrix} 2 & -1 & 3 \\ 1 & 3 & -2 \\ -1 & 2 & 4 \end{vmatrix}=2(12+4)+1\cdot(4-2)+3(2+3)=32+2+15=49\neq 0.$$
+        Отже, розв’язок єдиний.</li>
+      <li>Заміна першого стовпця вільними членами: \(\Delta_x=\begin{vmatrix} 13 & -1 & 3 \\ -11 & 3 & -2 \\ 7 & 2 & 4 \end{vmatrix}=49\).</li>
+      <li>Заміна другого стовпця: \(\Delta_y=\begin{vmatrix} 2 & 13 & 3 \\ 1 & -11 & -2 \\ -1 & 7 & 4 \end{vmatrix}=-98\).</li>
+      <li>Заміна третього стовпця: \(\Delta_z=\begin{vmatrix} 2 & -1 & 13 \\ 1 & 3 & -11 \\ -1 & 2 & 7 \end{vmatrix}=147\).</li>
+      <li>\(x=\dfrac{\Delta_x}{\Delta}=\dfrac{49}{49}=1,\quad y=\dfrac{\Delta_y}{\Delta}=\dfrac{-98}{49}=-2,\quad z=\dfrac{\Delta_z}{\Delta}=\dfrac{147}{49}=3.\)</li>
+      <li>Перевірка підстановкою: \(2+2+9=13\), \(1-6-6=-11\), \(-1-4+12=7\).</li>
+    </ol>
+    <p class="final">Відповідь: \(x=1,\; y=-2,\; z=3\).</p>
+    <div class="qr"><canvas id="qr1"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 1:</small><a href="#r1" class="link-r1"></a></div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="task" id="t2">
+  <div class="head"><div class="num">2</div><div class="topic">Розв’язування систем методом Крамера</div></div>
+  <p>Розв’яжіть систему методом Крамера:</p>
+  <p class="math">$$\begin{cases} x + 2y - z = -1 \\ 3x - y + 2z = 14 \\ 2x + y + 3z = 11 \end{cases}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a2" placeholder="x, y, z" onkeydown="if(event.key==='Enter')check(2)">
+    <button onclick="check(2)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(2)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb2"></div>
+  <div class="sol" id="sol2">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> система трьох рівнянь із трьома невідомими. <b>Знайти:</b> \(x,\,y,\,z\) за правилом Крамера.</p>
+    <ol>
+      <li>Головний визначник:
+        $$\Delta=\begin{vmatrix} 1 & 2 & -1 \\ 3 & -1 & 2 \\ 2 & 1 & 3 \end{vmatrix}=1(-3-2)-2(9-4)+(-1)(3+2)=-5-10-5=-20\neq 0.$$</li>
+      <li>Заміна першого стовпця: \(\Delta_x=\begin{vmatrix} -1 & 2 & -1 \\ 14 & -1 & 2 \\ 11 & 1 & 3 \end{vmatrix}=-60\).</li>
+      <li>Заміна другого стовпця: \(\Delta_y=\begin{vmatrix} 1 & -1 & -1 \\ 3 & 14 & 2 \\ 2 & 11 & 3 \end{vmatrix}=20\).</li>
+      <li>Заміна третього стовпця: \(\Delta_z=\begin{vmatrix} 1 & 2 & -1 \\ 3 & -1 & 14 \\ 2 & 1 & 11 \end{vmatrix}=-40\).</li>
+      <li>\(x=\dfrac{-60}{-20}=3,\quad y=\dfrac{20}{-20}=-1,\quad z=\dfrac{-40}{-20}=2.\)</li>
+      <li>Перевірка підстановкою: \(3-2-2=-1\), \(9+1+4=14\), \(6-1+6=11\).</li>
+    </ol>
+    <p class="final">Відповідь: \(x=3,\; y=-1,\; z=2\).</p>
+    <div class="qr"><canvas id="qr2"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 2:</small><a href="#r2" class="link-r2"></a></div></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="task" id="t3">
+  <div class="head"><div class="num">3</div><div class="topic">Розв’язування систем методом Гауса</div></div>
+  <p>Розв’яжіть систему методом Гауса:</p>
+  <p class="math">$$\begin{cases} x + y + z = 5 \\ 2x - y + 3z = 17 \\ 3x + 2y - z = 0 \end{cases}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a3" placeholder="x, y, z" onkeydown="if(event.key==='Enter')check(3)">
+    <button onclick="check(3)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(3)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb3"></div>
+  <div class="sol" id="sol3">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> система трьох рівнянь. <b>Знайти:</b> \(x,\,y,\,z\) методом Гауса.</p>
+    <ol>
+      <li>$$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 5 \\ 2 & -1 & 3 & 17 \\ 3 & 2 & -1 & 0 \end{array}\right)$$</li>
+      <li>$$\sim\left(\begin{array}{ccc|c} 1 & 1 & 1 & 5 \\ 0 & -3 & 1 & 7 \\ 0 & -1 & -4 & -15 \end{array}\right)$$</li>
+      <li>$$\sim\left(\begin{array}{ccc|c} 1 & 1 & 1 & 5 \\ 0 & -3 & 1 & 7 \\ 0 & 0 & -13 & -52 \end{array}\right)$$</li>
+      <li>Зворотний хід:
+        $$\begin{aligned} -13z&=-52 \;\Rightarrow\; z=\dfrac{-52}{-13}=4 \\ -3y+4&=7 \;\Rightarrow\; -3y=3 \;\Rightarrow\; y=-1 \\ x-1+4&=5 \;\Rightarrow\; x+3=5 \;\Rightarrow\; x=2 \end{aligned}$$</li>
+      <li>Перевірка: \(2-1+4=5\), \(4+1+12=17\), \(6-2-4=0\).</li>
+    </ol>
+    <p class="final">Відповідь: \(x=2,\; y=-1,\; z=4\).</p>
+    <div class="qr"><canvas id="qr3"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 3:</small><a href="#r3" class="link-r3"></a></div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="task" id="t4">
+  <div class="head"><div class="num">4</div><div class="topic">Розв’язування систем методом Гауса</div></div>
+  <p>Розв’яжіть систему методом Гауса:</p>
+  <p class="math">$$\begin{cases} x + 2y - z = 6 \\ 2x - y + 2z = -2 \\ 3x + y + 2z = 3 \end{cases}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a4" placeholder="x, y, z" onkeydown="if(event.key==='Enter')check(4)">
+    <button onclick="check(4)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(4)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb4"></div>
+  <div class="sol" id="sol4">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> система трьох рівнянь. <b>Знайти:</b> \(x,\,y,\,z\) методом Гауса.</p>
+    <ol>
+      <li>$$\left(\begin{array}{ccc|c} 1 & 2 & -1 & 6 \\ 2 & -1 & 2 & -2 \\ 3 & 1 & 2 & 3 \end{array}\right)$$</li>
+      <li>$$\sim\left(\begin{array}{ccc|c} 1 & 2 & -1 & 6 \\ 0 & -5 & 4 & -14 \\ 0 & -5 & 5 & -15 \end{array}\right)$$</li>
+      <li>$$\sim\left(\begin{array}{ccc|c} 1 & 2 & -1 & 6 \\ 0 & -5 & 4 & -14 \\ 0 & 0 & 1 & -1 \end{array}\right)$$</li>
+      <li>Зворотний хід:
+        $$\begin{aligned} z&=-1 \\ -5y+4\cdot(-1)&=-14 \;\Rightarrow\; -5y=-10 \;\Rightarrow\; y=2 \\ x+2\cdot 2-(-1)&=6 \;\Rightarrow\; x+5=6 \;\Rightarrow\; x=1 \end{aligned}$$</li>
+      <li>Перевірка: \(1+4+1=6\), \(2-2-2=-2\), \(3+2-2=3\).</li>
+    </ol>
+    <p class="final">Відповідь: \(x=1,\; y=2,\; z=-1\).</p>
+    <div class="qr"><canvas id="qr4"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 4:</small><a href="#r4" class="link-r4"></a></div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="task" id="t5">
+  <div class="head"><div class="num">5</div><div class="topic">Система з двома змінними (метод Крамера)</div></div>
+  <p>Розв’яжіть систему методом Крамера:</p>
+  <p class="math">$$\begin{cases} 2x + 3y = 13 \\ 5x - 2y = 4 \end{cases}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a5" placeholder="x, y" onkeydown="if(event.key==='Enter')check(5)">
+    <button onclick="check(5)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(5)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb5"></div>
+  <div class="sol" id="sol5">
+    <h3>Розв’язання</h3>
+    <ol>
+      <li>Головний визначник: $$\Delta=\begin{vmatrix} 2 & 3 \\ 5 & -2 \end{vmatrix}=-4-15=-19\neq 0.$$</li>
+      <li>$$\Delta_x=\begin{vmatrix} 13 & 3 \\ 4 & -2 \end{vmatrix}=-26-12=-38,\qquad \Delta_y=\begin{vmatrix} 2 & 13 \\ 5 & 4 \end{vmatrix}=8-65=-57.$$</li>
+      <li>\(x=\dfrac{\Delta_x}{\Delta}=\dfrac{-38}{-19}=2,\quad y=\dfrac{\Delta_y}{\Delta}=\dfrac{-57}{-19}=3.\)</li>
+      <li>Перевірка: \(2\cdot2+3\cdot3=13\), \(5\cdot2-2\cdot3=4\).</li>
+    </ol>
+    <p class="final">Відповідь: \(x=2,\ y=3\).</p>
+    <div class="qr"><canvas id="qr5"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 5:</small><a href="#r5" class="link-r5"></a></div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="task" id="t6">
+  <div class="head"><div class="num">6</div><div class="topic">Система з двома змінними (метод Гауса)</div></div>
+  <p>Розв’яжіть систему методом Гауса:</p>
+  <p class="math">$$\begin{cases} x - 3y = -13 \\ 4x + y = 0 \end{cases}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a6" placeholder="x, y" onkeydown="if(event.key==='Enter')check(6)">
+    <button onclick="check(6)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(6)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb6"></div>
+  <div class="sol" id="sol6">
+    <h3>Розв’язання</h3>
+    <ol>
+      <li>Розширена матриця: $$\left(\begin{array}{cc|c} 1 & -3 & -13 \\ 4 & 1 & 0 \end{array}\right)\sim\left(\begin{array}{cc|c} 1 & -3 & -13 \\ 0 & 13 & 52 \end{array}\right)$$ (від другого рядка відняли 4·перший).</li>
+      <li>\(13y=52\), звідси \(y=4\).</li>
+      <li>\(x=-13+3y=-13+12=-1\).</li>
+      <li>Перевірка: \(-1-12=-13\), \(-4+4=0\).</li>
+    </ol>
+    <p class="final">Відповідь: \(x=-1,\ y=4\).</p>
+    <div class="qr"><canvas id="qr6"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 6:</small><a href="#r6" class="link-r6"></a></div></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const answers = { 1:[1,-2,3], 2:[3,-1,2], 3:[2,-1,4], 4:[1,2,-1], 5:[2,3], 6:[-1,4] };
+const TOTAL = 6;
+const results = {};
+
+function parse(s){ return s.trim().split(/[\s,;]+/).filter(Boolean).map(Number); }
+
+function check(n){
+  const raw = document.getElementById('a'+n).value;
+  const v = parse(raw);
+  const exp = answers[n];
+  const fb = document.getElementById('fb'+n);
+  const ok = raw.trim() !== '' && v.length === exp.length && v.every((x,i) => !isNaN(x) && Math.abs(x-exp[i]) < 1e-9);
+  results[n] = ok;
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  fb.textContent = ok ? 'Правильно!' : 'Поки що неправильно. Перевірте обчислення або натисніть «Розв’язання».';
+  const count = Object.values(results).filter(Boolean).length;
+  document.getElementById('score').textContent = 'Правильних: ' + count + ' з ' + TOTAL;
+  document.getElementById('prog').style.width = (count / TOTAL * 100) + '%';
+}
+
+function toggleSol(n){
+  document.getElementById('sol'+n).classList.toggle('show');
+}
+
+function makeQR(){
+  for (let n = 1; n <= TOTAL; n++){
+    const base = (location.protocol.indexOf('http') === 0) ? location.origin + location.pathname : 'https://claude.ai/';
+    const url = base + '#r' + n;
+    const c = document.getElementById('qr'+n);
+    const a = document.querySelector('.link-r'+n);
+    if (a) a.remove();
+    const fallbackImg = () => {
+      const img = document.createElement('img');
+      img.width = 170; img.height = 170; img.alt = 'QR-код розв’язку ' + n;
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=170x170&margin=8&data=' + encodeURIComponent(url);
+      c.replaceWith(img);
+    };
+    if (window.QRCode && typeof QRCode.toCanvas === 'function'){
+      try { QRCode.toCanvas(c, url, { width: 170, margin: 1 }, err => { if (err) fallbackImg(); }); }
+      catch (e) { fallbackImg(); }
+    } else {
+      fallbackImg();
+    }
+  }
+}
+
+function applyHash(){
+  const m = location.hash.match(/^#r([1-6])$/);
+  document.querySelectorAll('.task').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sol').forEach(s => s.classList.remove('show'));
+  if (m){
+    document.body.classList.add('solo');
+    const t = document.getElementById('t'+m[1]);
+    t.classList.add('active');
+    t.querySelector('.sol').classList.add('show');
+    window.scrollTo(0,0);
+  } else {
+    document.body.classList.remove('solo');
+  }
+}
+
+window.addEventListener('hashchange', applyHash);
+window.addEventListener('load', () => { applyHash(); makeQR(); });
+</script>
+</body>
+</html>

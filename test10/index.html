@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Похідні</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  :root {
+    --navy:#0d2b1f; --navy2:#1f6b4f; --accent:#2a9d5c; --mint:#ffd166;
+    --ink:#122319; --muted:#5b7166; --line:#dcebe2; --bg:#f2f8f4; --card:#ffffff;
+    --ok:#0f8a5f; --ok-bg:#e6f7f0; --bad:#c62828; --bad-bg:#fdecec;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:20px; line-height:1.55; }
+
+  .hero { background:linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color:#fff; border-bottom:6px solid var(--mint); }
+  .hero-inner { max-width:1120px; margin:0 auto; padding:36px 32px 30px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:14px; color:var(--mint); font-weight:700; margin:0 0 8px; }
+  .topic-line { margin:0 0 18px; color:#fff; opacity:.95; font-size:21px; font-weight:600; }
+  .sub { color:rgba(255,255,255,.85); margin:0; max-width:760px; }
+  .meta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-top:24px; }
+  .score { background:var(--mint); color:var(--navy); font-weight:800; font-size:20px; padding:8px 18px; border-radius:999px; }
+  .progress { flex:1 1 280px; max-width:460px; height:12px; background:rgba(255,255,255,.18); border-radius:999px; overflow:hidden; }
+  .progress i { display:block; height:100%; width:0; background:var(--mint); border-radius:999px; transition:width .35s ease; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .links a { display:inline-block; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.12); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:1px solid rgba(255,255,255,.25); }
+  .links a:hover { background:rgba(255,255,255,.22); }
+  .links a.back { background:var(--mint); color:var(--navy); border-color:var(--mint); display:none; }
+
+  main { max-width:1120px; margin:0 auto; padding:28px 32px 70px; }
+  .task { background:var(--card); border-radius:20px; padding:28px 32px; margin:0 0 22px; box-shadow:0 1px 2px rgba(13,43,31,.06), 0 8px 24px rgba(13,43,31,.07); border-left:8px solid var(--accent); }
+  .head { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+  .num { width:56px; height:56px; border-radius:16px; background:linear-gradient(135deg, var(--accent), var(--navy2)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:26px; flex:0 0 auto; box-shadow:0 4px 10px rgba(42,157,92,.3); }
+  .topic { font-size:15px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:700; }
+  .task p { margin:10px 0; }
+  .task p.math { background:#f7fbf9; border:1px solid var(--line); border-radius:14px; padding:14px 18px; overflow-x:auto; }
+
+  .answer-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; }
+  input[type=text] { font-size:22px; padding:12px 16px; border:2px solid var(--line); border-radius:12px; width:280px; font-family:inherit; background:#fbfefc; color:var(--ink); }
+  input[type=text]:focus { outline:none; border-color:var(--accent); background:#fff; box-shadow:0 0 0 4px rgba(42,157,92,.15); }
+  button { font-family:inherit; font-size:18px; padding:12px 22px; border-radius:12px; border:0; cursor:pointer; background:var(--accent); color:#fff; font-weight:700; transition:transform .08s ease, filter .15s ease; }
+  button:hover { filter:brightness(1.08); }
+  button:active { transform:scale(.98); }
+  button.ghost { background:#fff; color:var(--navy); border:2px solid var(--line); }
+  button.ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+  .fb { margin-top:14px; font-weight:700; font-size:19px; min-height:0; }
+  .fb:empty { display:none; }
+  .fb.ok, .fb.bad { display:inline-block; padding:8px 14px; border-radius:10px; }
+  .fb.ok { color:var(--ok); background:var(--ok-bg); }
+  .fb.bad { color:var(--bad); background:var(--bad-bg); }
+
+  .sol { display:none; margin-top:22px; padding:24px 26px; background:#fbfffc; border:1px solid #c4e6d3; border-left:6px solid var(--mint); border-radius:14px; }
+  .sol.show { display:block; }
+  .sol h3 { margin:0 0 10px; font-size:14px; text-transform:uppercase; letter-spacing:.12em; color:var(--ok); }
+  .sol ol { padding-left:26px; margin:10px 0; }
+  .sol li { margin:8px 0; }
+  .sol .final { font-weight:800; margin-top:14px; padding:10px 14px; background:var(--ok-bg); border-radius:10px; display:inline-block; }
+
+  .qr { display:flex; gap:20px; align-items:center; margin-top:20px; padding:16px; background:#fff; border:1px dashed #b5d8c4; border-radius:14px; }
+  .qr canvas, .qr img { border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .qr small { color:var(--muted); font-size:17px; display:block; }
+
+  .solo .hero-inner .meta, .solo .hero-inner .sub, .solo .links:not(.solo-links) { display:none; }
+  .solo .links.solo-links { display:flex; }
+  .solo .task:not(.active) { display:none; }
+  .solo .task.active { border-left-color:var(--mint); margin-top:8px; }
+  .solo .task.active .answer-row, .solo .task.active .fb { display:none; }
+  .solo .task.active .sol { display:block; border-left-color:var(--accent); background:#f4faf6; border-color:#c4e6d3; }
+  .solo .task.active .sol h3 { color:var(--accent); }
+  .solo .links a.back { display:inline-block; }
+
+  @media (max-width:640px) {
+    .hero-inner, main { padding-left:18px; padding-right:18px; }
+    .task { padding:22px 20px; }
+    .qr { flex-direction:column; align-items:flex-start; }
+    input[type=text] { width:100%; }
+  }
+.solo .testqr{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner"><div class="testqr" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:#fff;color:#1a1a1a;border-radius:14px;padding:12px 18px;margin:0 0 24px"><img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&amp;margin=6&amp;data=https%3A%2F%2Fkontrol-znaniy.github.io%2Fmatematyka-testy%2Ftest10%2F" width="130" height="130" alt="QR-код тесту" style="display:block;border-radius:8px"><div style="font-size:18px;line-height:1.5"><b>Відкрити тест:</b><br><a href="https://kontrol-znaniy.github.io/matematyka-testy/test10/" style="color:#1d4ed8;word-break:break-all">https://kontrol-znaniy.github.io/matematyka-testy/test10/</a></div></div>
+    <p class="eyebrow">Вища математика</p>
+    <p class="topic-line">Завдання для самоконтролю з теми: Знаходження похідних функцій.</p>
+    <p class="sub">6 завдань. Знайдіть похідну, обчисліть її значення в заданій точці і введіть число. Для відповідей з точністю введено допуск 0,001. Кнопка «Розв’язання» відкриває покроковий розв’язок.</p>
+    <div class="meta">
+      <div class="score" id="score">Правильних: 0 з 6</div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+    <div class="links solo-links" id="links">
+      <a href="#r1">1</a><a href="#r2">2</a><a href="#r3">3</a><a href="#r4">4</a><a href="#r5">5</a><a href="#r6">6</a>
+      <a class="back" href="#">← Усі завдання</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="task" id="t1">
+  <div class="head"><div class="num">1</div><div class="topic">Похідна показникової функції</div></div>
+  <p>Знайдіть \(y'\) і обчисліть її значення при \(x=0\):</p>
+  <p class="math">$$y=3^{x}-\left(\dfrac{1}{3}\right)^{x}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a1" placeholder="Число, наприклад 2.197" onkeydown="if(event.key==='Enter')check(1)">
+    <button onclick="check(1)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(1)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb1"></div>
+  <div class="sol" id="sol1">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> показникова функція. <b>Знайти:</b> \(y'(0)\).</p>
+    <ol>
+      <li>Похідна показникової функції: \((a^x)'=a^x\ln a\). Для другого доданка \(\left(\dfrac{1}{3}\right)^x\) маємо \(\ln\dfrac{1}{3}=-\ln 3\).</li>
+      <li>$$y'=3^x\ln 3-\left(\dfrac{1}{3}\right)^x\cdot\left(-\ln 3\right)=\ln 3\cdot\left(3^x+\left(\dfrac{1}{3}\right)^x\right).$$</li>
+      <li>При \(x=0\): \(y'(0)=\ln 3\cdot(1+1)=2\ln 3\approx 2{,}197\).</li>
+    </ol>
+    <p class="final">Відповідь: \(y'(0)=2\ln 3\approx 2{,}197\).</p>
+    <div class="qr"><canvas id="qr1"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 1:</small><a href="#r1" class="link-r1"></a></div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="task" id="t2">
+  <div class="head"><div class="num">2</div><div class="topic">Похідна частки</div></div>
+  <p>Знайдіть \(y'\) і обчисліть її значення при \(x=0\):</p>
+  <p class="math">$$y=\dfrac{1-\sin x}{1+\sin x}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a2" placeholder="Число" onkeydown="if(event.key==='Enter')check(2)">
+    <button onclick="check(2)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(2)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb2"></div>
+  <div class="sol" id="sol2">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> частка двох функцій. <b>Знайти:</b> \(y'(0)\).</p>
+    <ol>
+      <li>Правило частки: \(\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}\), де \(u=1-\sin x\), \(v=1+\sin x\), \(u'=-\cos x\), \(v'=\cos x\).</li>
+      <li>$$y'=\dfrac{-\cos x(1+\sin x)-(1-\sin x)\cos x}{(1+\sin x)^2}=\dfrac{-2\cos x}{(1+\sin x)^2}.$$</li>
+      <li>При \(x=0\): \(y'(0)=\dfrac{-2\cdot 1}{1^2}=-2\).</li>
+    </ol>
+    <p class="final">Відповідь: \(y'(0)=-2\).</p>
+    <div class="qr"><canvas id="qr2"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 2:</small><a href="#r2" class="link-r2"></a></div></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="task" id="t3">
+  <div class="head"><div class="num">3</div><div class="topic">Похідна складної функції</div></div>
+  <p>Знайдіть \(y'\) і обчисліть її значення при \(x=\dfrac{\pi}{8}\):</p>
+  <p class="math">$$y=\cos^2 2x$$</p>
+  <div class="answer-row">
+    <input type="text" id="a3" placeholder="Число" onkeydown="if(event.key==='Enter')check(3)">
+    <button onclick="check(3)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(3)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb3"></div>
+  <div class="sol" id="sol3">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> степінь від тригонометричної функції. <b>Знайти:</b> \(y'\left(\dfrac{\pi}{8}\right)\).</p>
+    <ol>
+      <li>Внутрішня функція \(u=\cos 2x\) піднесена до квадрату: \((u^2)'=2u\,u'\).</li>
+      <li>$$y'=2\cos 2x\cdot(-\sin 2x)\cdot 2=-4\sin 2x\cos 2x=-2\sin 4x.$$</li>
+      <li>При \(x=\dfrac{\pi}{8}\): \(\sin\dfrac{\pi}{2}=1\), тож \(y'=-2\).</li>
+    </ol>
+    <p class="final">Відповідь: \(y'\left(\dfrac{\pi}{8}\right)=-2\).</p>
+    <div class="qr"><canvas id="qr3"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 3:</small><a href="#r3" class="link-r3"></a></div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="task" id="t4">
+  <div class="head"><div class="num">4</div><div class="topic">Похідна складної показникової функції</div></div>
+  <p>Знайдіть \(y'\) і обчисліть її значення при \(x=\dfrac{\pi}{4}\):</p>
+  <p class="math">$$y=e^{\cos 2x}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a4" placeholder="Число" onkeydown="if(event.key==='Enter')check(4)">
+    <button onclick="check(4)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(4)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb4"></div>
+  <div class="sol" id="sol4">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> експонента від тригонометричної функції. <b>Знайти:</b> \(y'\left(\dfrac{\pi}{4}\right)\).</p>
+    <ol>
+      <li>\((e^{u})'=e^{u}\,u'\), де \(u=\cos 2x\), \(u'=-2\sin 2x\).</li>
+      <li>$$y'=-2\sin 2x\cdot e^{\cos 2x}.$$</li>
+      <li>При \(x=\dfrac{\pi}{4}\): \(\sin\dfrac{\pi}{2}=1\), \(\cos\dfrac{\pi}{2}=0\), тож \(y'=-2\cdot 1\cdot e^{0}=-2\).</li>
+    </ol>
+    <p class="final">Відповідь: \(y'\left(\dfrac{\pi}{4}\right)=-2\).</p>
+    <div class="qr"><canvas id="qr4"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 4:</small><a href="#r4" class="link-r4"></a></div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="task" id="t5">
+  <div class="head"><div class="num">5</div><div class="topic">Похідна другого порядку</div></div>
+  <p>Знайдіть \(y''\) і обчисліть її значення при \(x=1\):</p>
+  <p class="math">$$y=\dfrac{3}{x^2+1}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a5" placeholder="Число, наприклад 1.5" onkeydown="if(event.key==='Enter')check(5)">
+    <button onclick="check(5)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(5)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb5"></div>
+  <div class="sol" id="sol5">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> дріб. <b>Знайти:</b> \(y''(1)\).</p>
+    <ol>
+      <li>Перша похідна: \(y'=3\cdot\dfrac{-2x}{(x^2+1)^2}=-\dfrac{6x}{(x^2+1)^2}\).</li>
+      <li>Друга похідна за правилом частки:
+        $$y''=-6\cdot\dfrac{(x^2+1)^2-x\cdot 2(x^2+1)\cdot 2x}{(x^2+1)^4}=\dfrac{6(3x^2-1)}{(x^2+1)^3}.$$</li>
+      <li>При \(x=1\): \(y''(1)=\dfrac{6\cdot 2}{2^3}=\dfrac{12}{8}=1{,}5\).</li>
+    </ol>
+    <p class="final">Відповідь: \(y''(1)=1{,}5\).</p>
+    <div class="qr"><canvas id="qr5"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 5:</small><a href="#r5" class="link-r5"></a></div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="task" id="t6">
+  <div class="head"><div class="num">6</div><div class="topic">Похідна третього порядку</div></div>
+  <p>Знайдіть \(y'''\) і обчисліть її значення при \(x=0\):</p>
+  <p class="math">$$y=\arcsin 2x$$</p>
+  <div class="answer-row">
+    <input type="text" id="a6" placeholder="Число" onkeydown="if(event.key==='Enter')check(6)">
+    <button onclick="check(6)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(6)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb6"></div>
+  <div class="sol" id="sol6">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> обернена тригонометрична функція. <b>Знайти:</b> \(y'''(0)\).</p>
+    <ol>
+      <li>Перша похідна: \(y'=\dfrac{2}{\sqrt{1-4x^2}}=2(1-4x^2)^{-1/2}\).</li>
+      <li>Друга похідна: \(y''=2\cdot\left(-\tfrac12\right)(1-4x^2)^{-3/2}\cdot(-8x)=8x(1-4x^2)^{-3/2}\).</li>
+      <li>Третя похідна:
+        $$y'''=\dfrac{8(1+8x^2)}{(1-4x^2)^{5/2}}.$$</li>
+      <li>При \(x=0\): \(y'''(0)=8\).</li>
+    </ol>
+    <p class="final">Відповідь: \(y'''(0)=8\).</p>
+    <div class="qr"><canvas id="qr6"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 6:</small><a href="#r6" class="link-r6"></a></div></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const TASKS = {
+  1:{ok:2*Math.log(3), tol:0.001},
+  2:{ok:-2, tol:1e-6},
+  3:{ok:-2, tol:1e-6},
+  4:{ok:-2, tol:1e-6},
+  5:{ok:1.5, tol:1e-6},
+  6:{ok:8, tol:1e-6}
+};
+const TOTAL = 6;
+const results = {};
+
+function parseNum(s){
+  const t = s.trim().replace('−','-').replace(',', '.');
+  if (t.includes('/')){ const p = t.split('/').map(Number); return p[0] / p[1]; }
+  return Number(t);
+}
+
+function setResult(n, ok, msg){
+  results[n] = ok;
+  const fb = document.getElementById('fb'+n);
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  fb.textContent = msg;
+  const count = Object.values(results).filter(Boolean).length;
+  document.getElementById('score').textContent = 'Правильних: ' + count + ' з ' + TOTAL;
+  document.getElementById('prog').style.width = (count / TOTAL * 100) + '%';
+}
+
+function check(n){
+  const raw = document.getElementById('a'+n).value.trim();
+  if (!raw){ setResult(n, false, 'Введіть відповідь.'); return; }
+  const v = parseNum(raw);
+  const task = TASKS[n];
+  const ok = !isNaN(v) && Math.abs(v - task.ok) <= task.tol;
+  setResult(n, ok, ok ? 'Правильно!' : 'Поки що неправильно. Перевірте похідну і підстановку значення.');
+}
+
+function toggleSol(n){
+  document.getElementById('sol'+n).classList.toggle('show');
+}
+
+function makeQR(){
+  for (let n = 1; n <= TOTAL; n++){
+    const base = (location.protocol.indexOf('http') === 0) ? location.origin + location.pathname : 'https://claude.ai/';
+    const url = base + '#r' + n;
+    const c = document.getElementById('qr'+n);
+    const a = document.querySelector('.link-r'+n);
+    if (a) a.remove();
+    const fallbackImg = () => {
+      const img = document.createElement('img');
+      img.width = 170; img.height = 170; img.alt = 'QR-код розв’язку ' + n;
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=170x170&margin=8&data=' + encodeURIComponent(url);
+      c.replaceWith(img);
+    };
+    if (window.QRCode && typeof QRCode.toCanvas === 'function'){
+      try { QRCode.toCanvas(c, url, { width: 170, margin: 1 }, err => { if (err) fallbackImg(); }); }
+      catch (e) { fallbackImg(); }
+    } else {
+      fallbackImg();
+    }
+  }
+}
+
+function applyHash(){
+  const m = location.hash.match(/^#r([1-6])$/);
+  document.querySelectorAll('.task').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sol').forEach(s => s.classList.remove('show'));
+  if (m){
+    document.body.classList.add('solo');
+    const t = document.getElementById('t'+m[1]);
+    t.classList.add('active');
+    t.querySelector('.sol').classList.add('show');
+    window.scrollTo(0,0);
+  } else {
+    document.body.classList.remove('solo');
+  }
+}
+
+window.addEventListener('hashchange', applyHash);
+window.addEventListener('load', () => { applyHash(); makeQR(); });
+</script>
+</body>
+</html>
