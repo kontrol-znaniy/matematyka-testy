@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: Границі та неперервність</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  :root {
+    --navy:#2b0f14; --navy2:#7a2a1f; --accent:#e4572e; --mint:#ffd166;
+    --ink:#2a1714; --muted:#7a5a55; --line:#f0e2de; --bg:#fbf5f3; --card:#ffffff;
+    --ok:#0f8a5f; --ok-bg:#e6f7f0; --bad:#c62828; --bad-bg:#fdecec;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:20px; line-height:1.55; }
+
+  .hero { background:linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color:#fff; border-bottom:6px solid var(--mint); }
+  .hero-inner { max-width:1120px; margin:0 auto; padding:36px 32px 30px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:14px; color:var(--mint); font-weight:700; margin:0 0 8px; }
+  .topic-line { margin:0 0 18px; color:#fff; opacity:.95; font-size:21px; font-weight:600; }
+  .sub { color:rgba(255,255,255,.85); margin:0; max-width:760px; }
+  .meta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-top:24px; }
+  .score { background:var(--mint); color:var(--navy); font-weight:800; font-size:20px; padding:8px 18px; border-radius:999px; }
+  .progress { flex:1 1 280px; max-width:460px; height:12px; background:rgba(255,255,255,.18); border-radius:999px; overflow:hidden; }
+  .progress i { display:block; height:100%; width:0; background:var(--mint); border-radius:999px; transition:width .35s ease; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .links a { display:inline-block; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.12); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:1px solid rgba(255,255,255,.25); }
+  .links a:hover { background:rgba(255,255,255,.22); }
+  .links a.back { background:var(--mint); color:var(--navy); border-color:var(--mint); display:none; }
+
+  main { max-width:1120px; margin:0 auto; padding:28px 32px 70px; }
+  .task { background:var(--card); border-radius:20px; padding:28px 32px; margin:0 0 22px; box-shadow:0 1px 2px rgba(43,15,20,.06), 0 8px 24px rgba(43,15,20,.07); border-left:8px solid var(--accent); }
+  .head { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+  .num { width:56px; height:56px; border-radius:16px; background:linear-gradient(135deg, var(--accent), var(--navy2)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:26px; flex:0 0 auto; box-shadow:0 4px 10px rgba(228,87,46,.3); }
+  .topic { font-size:15px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:700; }
+  .task p { margin:10px 0; }
+  .task p.math { background:#fdf9f8; border:1px solid var(--line); border-radius:14px; padding:14px 18px; overflow-x:auto; }
+
+  .answer-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; align-items:center; }
+  input[type=text] { font-size:22px; padding:12px 16px; border:2px solid var(--line); border-radius:12px; width:280px; font-family:inherit; background:#fffaf9; color:var(--ink); }
+  input[type=text]:focus { outline:none; border-color:var(--accent); background:#fff; box-shadow:0 0 0 4px rgba(228,87,46,.15); }
+  button { font-family:inherit; font-size:18px; padding:12px 22px; border-radius:12px; border:0; cursor:pointer; background:var(--accent); color:#fff; font-weight:700; transition:transform .08s ease, filter .15s ease; }
+  button:hover { filter:brightness(1.08); }
+  button:active { transform:scale(.98); }
+  button.ghost { background:#fff; color:var(--navy); border:2px solid var(--line); }
+  button.ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+  .fb { margin-top:14px; font-weight:700; font-size:19px; min-height:0; }
+  .fb:empty { display:none; }
+  .fb.ok, .fb.bad { display:inline-block; padding:8px 14px; border-radius:10px; }
+  .fb.ok { color:var(--ok); background:var(--ok-bg); }
+  .fb.bad { color:var(--bad); background:var(--bad-bg); }
+
+  .sol { display:none; margin-top:22px; padding:24px 26px; background:#fffdfb; border:1px solid #f3d9cf; border-left:6px solid var(--mint); border-radius:14px; }
+  .sol.show { display:block; }
+  .sol h3 { margin:0 0 10px; font-size:14px; text-transform:uppercase; letter-spacing:.12em; color:var(--ok); }
+  .sol ol { padding-left:26px; margin:10px 0; }
+  .sol li { margin:8px 0; }
+  .sol .final { font-weight:800; margin-top:14px; padding:10px 14px; background:var(--ok-bg); border-radius:10px; display:inline-block; }
+
+  .qr { display:flex; gap:20px; align-items:center; margin-top:20px; padding:16px; background:#fff; border:1px dashed #e8c9bf; border-radius:14px; }
+  .qr canvas, .qr img { border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .qr small { color:var(--muted); font-size:17px; display:block; }
+
+  .solo .hero-inner .meta, .solo .hero-inner .sub, .solo .links:not(.solo-links) { display:none; }
+  .solo .links.solo-links { display:flex; }
+  .solo .task:not(.active) { display:none; }
+  .solo .task.active { border-left-color:var(--mint); margin-top:8px; }
+  .solo .task.active .answer-row, .solo .task.active .fb { display:none; }
+  .solo .task.active .sol { display:block; border-left-color:var(--accent); background:#fdf7f5; border-color:#f0d6cc; }
+  .solo .task.active .sol h3 { color:var(--accent); }
+  .solo .links a.back { display:inline-block; }
+
+  @media (max-width:640px) {
+    .hero-inner, main { padding-left:18px; padding-right:18px; }
+    .task { padding:22px 20px; }
+    .qr { flex-direction:column; align-items:flex-start; }
+    input[type=text] { width:100%; }
+  }
+.solo .testqr{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner"><div class="testqr" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:#fff;color:#1a1a1a;border-radius:14px;padding:12px 18px;margin:0 0 24px"><img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&amp;margin=6&amp;data=https%3A%2F%2Fkontrol-znaniy.github.io%2Fmatematyka-testy%2Ftest9%2F" width="130" height="130" alt="QR-код тесту" style="display:block;border-radius:8px"><div style="font-size:18px;line-height:1.5"><b>Відкрити тест:</b><br><a href="https://kontrol-znaniy.github.io/matematyka-testy/test9/" style="color:#1d4ed8;word-break:break-all">https://kontrol-znaniy.github.io/matematyka-testy/test9/</a></div></div>
+    <p class="eyebrow">Вища математика</p>
+    <p class="topic-line">Завдання для самоконтролю з теми: Знаходження границь функцій. Дослідження функцій на неперервність.</p>
+    <p class="sub">7 завдань: границі функцій і точки розриву. Введіть відповідь у поле і натисніть «Перевірити». Кнопка «Розв’язання» відкриває покроковий розв’язок.</p>
+    <div class="meta">
+      <div class="score" id="score">Правильних: 0 з 7</div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+    <div class="links solo-links" id="links">
+      <a href="#r1">1</a><a href="#r2">2</a><a href="#r3">3</a><a href="#r4">4</a><a href="#r5">5</a><a href="#r6">6</a><a href="#r7">7</a>
+      <a class="back" href="#">← Усі завдання</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="task" id="t1">
+  <div class="head"><div class="num">1</div><div class="topic">Границя функції (ірраціональність)</div></div>
+  <p>Знайдіть границю:</p>
+  <p class="math">$$\lim_{x\to 0}\dfrac{\sqrt{1+3x}-1}{x}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a1" placeholder="Число, наприклад 3/2" onkeydown="if(event.key==='Enter')check(1)">
+    <button onclick="check(1)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(1)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb1"></div>
+  <div class="sol" id="sol1">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> \(x\to 0\). <b>Знайти:</b> границю.</p>
+    <ol>
+      <li>Домножуємо чисельник і знаменник на спряжений вираз \(\sqrt{1+3x}+1\):
+        $$\dfrac{\sqrt{1+3x}-1}{x}=\dfrac{(1+3x)-1}{x\,(\sqrt{1+3x}+1)}=\dfrac{3}{\sqrt{1+3x}+1}.$$</li>
+      <li>Переходимо до границі: \(\dfrac{3}{1+1}=\dfrac{3}{2}\).</li>
+    </ol>
+    <p class="final">Відповідь: \(\dfrac{3}{2}\).</p>
+    <div class="qr"><canvas id="qr1"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 1:</small><a href="#r1" class="link-r1"></a></div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="task" id="t2">
+  <div class="head"><div class="num">2</div><div class="topic">Перша чудова границя</div></div>
+  <p>Знайдіть границю:</p>
+  <p class="math">$$\lim_{x\to 0}\dfrac{\sin 5x}{\sin 2x}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a2" placeholder="Число, наприклад 5/2" onkeydown="if(event.key==='Enter')check(2)">
+    <button onclick="check(2)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(2)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb2"></div>
+  <div class="sol" id="sol2">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> \(x\to 0\). <b>Знайти:</b> границю.</p>
+    <ol>
+      <li>Записуємо так, щоб з’явилися \(\dfrac{\sin ax}{ax}\to 1\):
+        $$\dfrac{\sin 5x}{\sin 2x}=\dfrac{\sin 5x}{5x}\cdot\dfrac{2x}{\sin 2x}\cdot\dfrac{5}{2}.$$</li>
+      <li>Кожен дріб із синусом прямує до \(1\), тож границя дорівнює \(\dfrac{5}{2}\).</li>
+    </ol>
+    <p class="final">Відповідь: \(\dfrac{5}{2}\).</p>
+    <div class="qr"><canvas id="qr2"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 2:</small><a href="#r2" class="link-r2"></a></div></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="task" id="t3">
+  <div class="head"><div class="num">3</div><div class="topic">Друга чудова границя</div></div>
+  <p>Знайдіть границю, якщо вона дорівнює \(e^{k}\), і введіть показник \(k\):</p>
+  <p class="math">$$\lim_{x\to 0}(1+4x)^{\frac{3}{x}}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a3" placeholder="Показник k у e^k" onkeydown="if(event.key==='Enter')check(3)">
+    <button onclick="check(3)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(3)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb3"></div>
+  <div class="sol" id="sol3">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> \(x\to 0\). <b>Знайти:</b> границю.</p>
+    <ol>
+      <li>Виділяємо степінь, що дає другу чудову границю:
+        $$(1+4x)^{\frac{3}{x}}=\left[(1+4x)^{\frac{1}{4x}}\right]^{12}.$$</li>
+      <li>Внутрішній вираз прямує до \(e\), тому границя дорівнює \(e^{12}\).</li>
+    </ol>
+    <p class="final">Відповідь: \(e^{12}\), тобто \(k=12\).</p>
+    <div class="qr"><canvas id="qr3"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 3:</small><a href="#r3" class="link-r3"></a></div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="task" id="t4">
+  <div class="head"><div class="num">4</div><div class="topic">Границя відношення многочленів</div></div>
+  <p>Знайдіть границю:</p>
+  <p class="math">$$\lim_{x\to -1}\dfrac{x^2-10x-11}{x+1}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a4" placeholder="Число" onkeydown="if(event.key==='Enter')check(4)">
+    <button onclick="check(4)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(4)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb4"></div>
+  <div class="sol" id="sol4">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> \(x\to -1\). <b>Знайти:</b> границю.</p>
+    <ol>
+      <li>Підстановка дає невизначеність \(\dfrac{0}{0}\): \(1+10-11=0\), \(-1+1=0\).</li>
+      <li>Розкладаємо чисельник на множники: \(x^2-10x-11=(x+1)(x-11)\).</li>
+      <li>Скорочуємо на \(x+1\): $$\lim_{x\to -1}\dfrac{(x+1)(x-11)}{x+1}=\lim_{x\to -1}(x-11)=-12.$$</li>
+    </ol>
+    <p class="final">Відповідь: \(-12\).</p>
+    <div class="qr"><canvas id="qr4"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 4.</small><a href="#r4" class="link-r4"></a></div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="task" id="t5">
+  <div class="head"><div class="num">5</div><div class="topic">Границя на нескінченності</div></div>
+  <p>Знайдіть границю:</p>
+  <p class="math">$$\lim_{x\to\infty}\dfrac{5x^3+2x-1}{2x^3+7x+4}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a5" placeholder="Число, наприклад 5/2" onkeydown="if(event.key==='Enter')check(5)">
+    <button onclick="check(5)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(5)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb5"></div>
+  <div class="sol" id="sol5">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> \(x\to\infty\). <b>Знайти:</b> границю.</p>
+    <ol>
+      <li>Ділимо чисельник і знаменник на \(x^3\):
+        $$\dfrac{5+\frac{2}{x^2}-\frac{1}{x^3}}{2+\frac{7}{x^2}+\frac{4}{x^3}}.$$</li>
+      <li>Усі доданки з \(x\) у знаменнику прямують до \(0\), отже границя дорівнює \(\dfrac{5}{2}\).</li>
+    </ol>
+    <p class="final">Відповідь: \(\dfrac{5}{2}\).</p>
+    <div class="qr"><canvas id="qr5"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 5:</small><a href="#r5" class="link-r5"></a></div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="task" id="t6">
+  <div class="head"><div class="num">6</div><div class="topic">Границя з різницею дробів</div></div>
+  <p>Знайдіть границю:</p>
+  <p class="math">$$\lim_{x\to 2}\left(\dfrac{1}{x-2}-\dfrac{4}{x^2-4}\right)$$</p>
+  <div class="answer-row">
+    <input type="text" id="a6" placeholder="Число, наприклад 1/4" onkeydown="if(event.key==='Enter')check(6)">
+    <button onclick="check(6)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(6)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb6"></div>
+  <div class="sol" id="sol6">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> \(x\to 2\). <b>Знайти:</b> границю.</p>
+    <ol>
+      <li>Приводимо до спільного знаменника \(x^2-4=(x-2)(x+2)\):
+        $$\dfrac{x+2-4}{(x-2)(x+2)}=\dfrac{x-2}{(x-2)(x+2)}=\dfrac{1}{x+2}.$$</li>
+      <li>Переходимо до границі: \(\dfrac{1}{2+2}=\dfrac{1}{4}\).</li>
+    </ol>
+    <p class="final">Відповідь: \(\dfrac{1}{4}\).</p>
+    <div class="qr"><canvas id="qr6"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 6:</small><a href="#r6" class="link-r6"></a></div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="task" id="t7">
+  <div class="head"><div class="num">7</div><div class="topic">Точки розриву функції</div></div>
+  <p>Знайдіть точки розриву функції та введіть їх через кому:</p>
+  <p class="math">$$y=\dfrac{6}{9-x^2}$$</p>
+  <div class="answer-row">
+    <input type="text" id="a7" placeholder="Точки, наприклад -3, 3" onkeydown="if(event.key==='Enter')check(7)">
+    <button onclick="check(7)">Перевірити</button>
+    <button class="ghost" onclick="toggleSol(7)">Розв’язання</button>
+  </div>
+  <div class="fb" id="fb7"></div>
+  <div class="sol" id="sol7">
+    <h3>Розв’язання</h3>
+    <p><b>Дано:</b> дробова функція. <b>Знайти:</b> точки розриву.</p>
+    <ol>
+      <li>Функція не визначена там, де знаменник дорівнює нулю: \(9-x^2=0\), тобто \(x=\pm 3\).</li>
+      <li>Точка \(x=3\): \(\lim_{x\to 3-0}y=+\infty\), \(\lim_{x\to 3+0}y=-\infty\). Це розрив другого роду.</li>
+      <li>Точка \(x=-3\): \(\lim_{x\to -3-0}y=-\infty\), \(\lim_{x\to -3+0}y=+\infty\). Це також розрив другого роду.</li>
+    </ol>
+    <p class="final">Відповідь: \(x=-3\) і \(x=3\), обидві точки — розриви другого роду.</p>
+    <div class="qr"><canvas id="qr7"></canvas><div><small>Скануйте QR-код, щоб відкрити розв’язок завдання 7:</small><a href="#r7" class="link-r7"></a></div></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const TASKS = {
+  1:{t:'num', ok:1.5},
+  2:{t:'num', ok:2.5},
+  3:{t:'num', ok:12},
+  4:{t:'num', ok:-12},
+  5:{t:'num', ok:2.5},
+  6:{t:'num', ok:0.25},
+  7:{t:'pts', ok:[-3,3]}
+};
+const TOTAL = 7;
+const results = {};
+
+function parseNum(s){
+  const t = s.trim().replace('−','-').replace(',', '.');
+  if (t.includes('/')){ const p = t.split('/').map(Number); return p[0] / p[1]; }
+  return Number(t);
+}
+
+function setResult(n, ok, msg){
+  results[n] = ok;
+  const fb = document.getElementById('fb'+n);
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  fb.textContent = msg;
+  const count = Object.values(results).filter(Boolean).length;
+  document.getElementById('score').textContent = 'Правильних: ' + count + ' з ' + TOTAL;
+  document.getElementById('prog').style.width = (count / TOTAL * 100) + '%';
+}
+
+function check(n){
+  const raw = document.getElementById('a'+n).value.trim();
+  const task = TASKS[n];
+  if (!raw){ setResult(n, false, 'Введіть відповідь.'); return; }
+  if (task.t === 'num'){
+    const v = parseNum(raw);
+    const ok = !isNaN(v) && Math.abs(v - task.ok) < 1e-9;
+    setResult(n, ok, ok ? 'Правильно!' : 'Поки що неправильно. Перевірте обчислення або натисніть «Розв’язання».');
+  } else if (task.t === 'pts'){
+    const vals = raw.replace(/−/g,'-').split(/[\s,;]+/).filter(Boolean).map(Number).sort((a,b)=>a-b);
+    const exp = [...task.ok].sort((a,b)=>a-b);
+    const ok = vals.length === exp.length && vals.every((v,i) => Math.abs(v-exp[i]) < 1e-9);
+    setResult(n, ok, ok ? 'Правильно!' : 'Поки що неправильно. Перевірте, чи знайдено всі точки, де знаменник дорівнює нулю.');
+  }
+}
+
+function toggleSol(n){
+  document.getElementById('sol'+n).classList.toggle('show');
+}
+
+function makeQR(){
+  for (let n = 1; n <= TOTAL; n++){
+    const base = (location.protocol.indexOf('http') === 0) ? location.origin + location.pathname : 'https://claude.ai/';
+    const url = base + '#r' + n;
+    const c = document.getElementById('qr'+n);
+    const a = document.querySelector('.link-r'+n);
+    if (a) a.remove();
+    const fallbackImg = () => {
+      const img = document.createElement('img');
+      img.width = 170; img.height = 170; img.alt = 'QR-код розв’язку ' + n;
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=170x170&margin=8&data=' + encodeURIComponent(url);
+      c.replaceWith(img);
+    };
+    if (window.QRCode && typeof QRCode.toCanvas === 'function'){
+      try { QRCode.toCanvas(c, url, { width: 170, margin: 1 }, err => { if (err) fallbackImg(); }); }
+      catch (e) { fallbackImg(); }
+    } else {
+      fallbackImg();
+    }
+  }
+}
+
+function applyHash(){
+  const m = location.hash.match(/^#r([1-7])$/);
+  document.querySelectorAll('.task').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sol').forEach(s => s.classList.remove('show'));
+  if (m){
+    document.body.classList.add('solo');
+    const t = document.getElementById('t'+m[1]);
+    t.classList.add('active');
+    t.querySelector('.sol').classList.add('show');
+    window.scrollTo(0,0);
+  } else {
+    document.body.classList.remove('solo');
+  }
+}
+
+window.addEventListener('hashchange', applyHash);
+window.addEventListener('load', () => { applyHash(); makeQR(); });
+</script>
+</body>
+</html>
